@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>El Perceptrón — Póster</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:    #0e0c0a;
+    --cream:  #f2ece0;
+    --red:    #c8410a;
+    --gold:   #d4a017;
+    --green:  #1a6b3c;
+    --blue:   #1e4fa0;
+    --muted:  #7a6e62;
+    --border: #c8b89a;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: #1a1410;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+
+  .poster {
+    width: 794px;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+  }
+
+  /* ── GRAIN TEXTURE ── */
+  .poster::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  /* ══ HERO TOP BAND ══ */
+  .hero {
+    background: var(--ink);
+    padding: 0 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* big decorative circle */
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    border: 2px solid rgba(200,65,10,0.2);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -20px; top: -20px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 60% 40%, rgba(200,65,10,0.12), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    padding: 48px 0 38px;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--red);
+    text-transform: uppercase;
+    border: 1px solid rgba(200,65,10,0.5);
+    display: inline-block;
+    padding: 4px 12px;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 112px;
+    line-height: 0.88;
+    color: var(--cream);
+    letter-spacing: 2px;
+  }
+
+  .hero-title span {
+    color: var(--red);
+  }
+
+  .hero-subtitle {
+    font-size: 13px;
+    color: rgba(242,236,224,0.55);
+    max-width: 360px;
+    line-height: 1.7;
+    margin-top: 18px;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 28px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .meta-chip {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: rgba(242,236,224,0.4);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .meta-chip strong {
+    display: block;
+    color: rgba(242,236,224,0.85);
+    font-size: 10px;
+    letter-spacing: 0;
+    margin-top: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+  }
+
+  /* ══ RED STRIPE ══ */
+  .stripe {
+    height: 6px;
+    background: linear-gradient(90deg, var(--red) 0%, #e05c20 60%, var(--gold) 100%);
+  }
+
+  /* ══ BODY ══ */
+  .body {
+    padding: 40px 48px 36px;
+  }
+
+  /* ── FORMULA HERO ── */
+  .formula-band {
+    background: var(--ink);
+    border-radius: 4px;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .formula-band::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--gold);
+  }
+
+  .formula-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    color: var(--cream);
+    font-style: italic;
+    letter-spacing: 1px;
+  }
+  .formula-text em { color: var(--gold); font-style: normal; }
+  .formula-text .red { color: var(--red); }
+  .formula-text .green { color: #4ade80; }
+
+  .formula-labels {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .flabel {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: rgba(242,236,224,0.4);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .flabel::before {
+    content: '';
+    width: 8px; height: 1px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* ── DIAGRAM SVG area ── */
+  .diagram-section {
+    margin-bottom: 36px;
+  }
+
+  .section-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  /* ── DIAGRAM SVG ── */
+  .diag-wrap {
+    background: var(--ink);
+    border-radius: 4px;
+    padding: 28px 20px;
+  }
+
+  /* ── CONCEPTS GRID ── */
+  .concepts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  .concept-card {
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    padding: 18px 20px;
+    background: #fff9f2;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .concept-card.red::before   { background: var(--red); }
+  .concept-card.gold::before  { background: var(--gold); }
+  .concept-card.green::before { background: var(--green); }
+  .concept-card.blue::before  { background: var(--blue); }
+
+  .concept-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--border);
+    position: absolute;
+    right: 14px; top: 10px;
+  }
+
+  .concept-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .concept-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.1;
+  }
+
+  .concept-def {
+    font-size: 11px;
+    color: #5a4e44;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .concept-def strong { color: var(--ink); font-weight: 700; }
+
+  /* ── BOTTOM BAND ── */
+  .bottom-band {
+    background: var(--ink);
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .bottom-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: rgba(242,236,224,0.35);
+  }
+
+  .bottom-year {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: rgba(242,236,224,0.25);
+    letter-spacing: 2px;
+  }
+
+  .dot-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- ══ HERO ══ -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">Inteligencia Artificial · Fundamentos · Machine Learning</div>
+      <div class="hero-title">EL<br><span>PERCEP</span><br>TRÓN</div>
+      <p class="hero-subtitle">La unidad fundamental de toda red neuronal artificial — modelo computacional que imita el comportamiento de una neurona biológica para tomar decisiones binarias.</p>
+      <div class="hero-meta">
+        <div class="meta-chip">Creado por<strong>Frank Rosenblatt</strong></div>
+        <div class="meta-chip">Año<strong>1957</strong></div>
+        <div class="meta-chip">Resultado<strong>Booleano · 0 / 1</strong></div>
+        <div class="meta-chip">Base de<strong>Deep Learning</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stripe"></div>
+
+  <!-- ══ BODY ══ -->
+  <div class="body">
+
+    <!-- FORMULA -->
+    <div class="formula-band">
+      <div class="formula-text">
+        <em style="color:rgba(242,236,224,0.4);font-size:13px;display:block;margin-bottom:6px;font-family:'Space Mono',monospace;letter-spacing:1px;">FÓRMULA</em>
+        <span class="green">y</span> = <span class="red">f</span> ( <em>x</em> · <em style="color:var(--gold)">ω</em> + <em style="color:#aaa">b</em> )
+      </div>
+      <div class="formula-labels">
+        <div class="flabel" style="color:#4ade80;">y — salida (0 ó 1)</div>
+        <div class="flabel" style="color:#f87171;">f — función de activación</div>
+        <div class="flabel" style="color:#c8a040;">x · ω — entradas × pesos</div>
+        <div class="flabel" style="color:#8a7d72;">b — sesgo (bias)</div>
+      </div>
+    </div>
+
+    <!-- DIAGRAM -->
+    <div class="diagram-section">
+      <div class="section-eyebrow">Arquitectura</div>
+      <div class="section-title">Diagrama del Modelo</div>
+
+      <div class="diag-wrap">
+        <svg viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg"
+             style="display:block;width:100%;font-family:'Space Mono',monospace;">
+          <defs>
+            <marker id="a1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#f2ece0" opacity="0.6"/>
+            </marker>
+            <marker id="a2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#4ade80"/>
+            </marker>
+          </defs>
+
+          <!-- inputs -->
+          <!-- x1 -->
+          <circle cx="52" cy="58" r="20" fill="#1e1410" stroke="#c8410a" stroke-width="2"/>
+          <text x="52" y="58" fill="#f2ece0" font-size="12" text-anchor="middle" dominant-baseline="middle" font-weight="700">x₁</text>
+          <text x="52" y="86" fill="#7a6e62" font-size="7" text-anchor="middle" letter-spacing="1">ENTRADA 1</text>
+
+          <!-- x2 -->
+          <circle cx="52" cy="138" r="20" fill="#1e1410" stroke="#1a6b3c" stroke-width="2"/>
+          <text x="52" y="138" fill="#f2ece0" font-size="12" text-anchor="middle" dominant-baseline="middle" font-weight="700">x₂</text>
+          <text x="52" y="166" fill="#7a6e62" font-size="7" text-anchor="middle" letter-spacing="1">ENTRADA 2</text>
+
+          <!-- x3 -->
+          <circle cx="52" cy="188" r="16" fill="#141414" stroke="#3a3530" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="52" y="188" fill="#4a3f35" font-size="9" text-anchor="middle" dominant-baseline="middle">···</text>
+
+          <!-- arrows to multiplier -->
+          <line x1="72" y1="65" x2="148" y2="95" stroke="#c8410a" stroke-width="1.5" stroke-opacity="0.7" marker-end="url(#a1)"/>
+          <line x1="72" y1="138" x2="148" y2="110" stroke="#1a6b3c" stroke-width="1.5" stroke-opacity="0.7" marker-end="url(#a1)"/>
+
+          <!-- weight labels -->
+          <text x="112" y="74" fill="#c8410a" font-size="9" text-anchor="middle">ω₁</text>
+          <text x="112" y="130" fill="#1a6b3c" font-size="9" text-anchor="middle">ω₂</text>
+
+          <!-- MULTIPLIER -->
+          <circle cx="175" cy="103" r="24" fill="#2a1510" stroke="#c8410a" stroke-width="2.5"/>
+          <text x="175" y="103" fill="#c8410a" font-size="19" text-anchor="middle" dominant-baseline="middle" font-weight="700">×</text>
+          <text x="175" y="136" fill="#7a6e62" font-size="7" text-anchor="middle" letter-spacing="1">PESO ω</text>
+
+          <!-- arrow mult → sum -->
+          <line x1="199" y1="103" x2="255" y2="103" stroke="#f2ece0" stroke-width="1.5" stroke-opacity="0.5" marker-end="url(#a1)"/>
+
+          <!-- BIAS -->
+          <circle cx="285" cy="42" r="16" fill="#1a1a26" stroke="#8a7d72" stroke-width="1.5"/>
+          <text x="285" y="42" fill="#aaa" font-size="11" text-anchor="middle" dominant-baseline="middle" font-weight="700">b</text>
+          <line x1="285" y1="58" x2="285" y2="75" stroke="#8a7d72" stroke-width="1.2" stroke-dasharray="2,2" marker-end="url(#a1)"/>
+          <text x="325" y="46" fill="#7a6e62" font-size="7" letter-spacing="0.5">SESGO</text>
+
+          <!-- SUMMER Σ -->
+          <circle cx="285" cy="103" r="24" fill="#201800" stroke="#d4a017" stroke-width="2.5"/>
+          <text x="285" y="103" fill="#d4a017" font-size="20" text-anchor="middle" dominant-baseline="middle" font-weight="700">Σ</text>
+          <text x="285" y="136" fill="#7a6e62" font-size="7" text-anchor="middle" letter-spacing="1">SUMA POND.</text>
+
+          <!-- arrow sum → activation -->
+          <line x1="309" y1="103" x2="365" y2="103" stroke="#f2ece0" stroke-width="1.5" stroke-opacity="0.5" marker-end="url(#a1)"/>
+
+          <!-- ACTIVATION RECT -->
+          <rect x="368" y="78" width="68" height="50" rx="4" fill="#2a1510" stroke="#c8410a" stroke-width="2.2"/>
+          <polyline points="375,118 382,117 390,112 398,103 406,94 414,89 421,88"
+                    fill="none" stroke="#c8410a" stroke-width="2" stroke-linecap="round"/>
+          <text x="402" y="138" fill="#c8410a" font-size="8" text-anchor="middle" letter-spacing="0.5">ACTIVACIÓN f(x)</text>
+
+          <!-- "Función transferencia" label -->
+          <line x1="436" y1="90" x2="490" y2="52" stroke="#4a3f35" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="530" y="44" fill="#7a6e62" font-size="7.5" text-anchor="middle">FUNCIÓN</text>
+          <text x="530" y="55" fill="#7a6e62" font-size="7.5" text-anchor="middle">TRANSFERENCIA</text>
+
+          <!-- arrow activation → output -->
+          <line x1="436" y1="103" x2="508" y2="103" stroke="#4ade80" stroke-width="2.2" marker-end="url(#a2)"/>
+
+          <!-- OUTPUT -->
+          <circle cx="535" cy="103" r="24" fill="#0d2010" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="535" y="103" fill="#4ade80" font-size="16" text-anchor="middle" dominant-baseline="middle" font-weight="700">y</text>
+          <text x="535" y="136" fill="#4ade80" font-size="7" text-anchor="middle" letter-spacing="1">SALIDA</text>
+
+          <!-- outer box dashed -->
+          <rect x="148" y="28" width="420" height="130" rx="5" fill="none" stroke="#3a3530" stroke-width="1.2" stroke-dasharray="5,4"/>
+          <text x="568" y="165" fill="#3a3530" font-size="7" text-anchor="end">MODELO PERCEPTRÓN · ROSENBLATT, 1957</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- CONCEPTS GRID -->
+    <div class="section-eyebrow">Conceptos Clave</div>
+    <div class="concepts-grid">
+
+      <div class="concept-card red">
+        <div class="concept-num">01</div>
+        <div class="concept-label">Definición</div>
+        <div class="concept-name">Función de<br>Activación</div>
+        <div class="concept-def">Decide si la neurona <strong>"se activa"</strong> o no. Toma la suma ponderada y la transforma: si supera el umbral, produce 1; si no, produce 0. Tipos comunes: <strong>escalón, sigmoide, ReLU</strong>.</div>
+      </div>
+
+      <div class="concept-card gold">
+        <div class="concept-num">02</div>
+        <div class="concept-label">Definición</div>
+        <div class="concept-name">Pesos<br>Sinápticos (ω)</div>
+        <div class="concept-def">Valores numéricos que indican <strong>qué tan importante</strong> es cada señal de entrada. El perceptrón los <strong>ajusta automáticamente</strong> durante el aprendizaje para minimizar errores.</div>
+      </div>
+
+      <div class="concept-card green">
+        <div class="concept-num">03</div>
+        <div class="concept-label">Definición</div>
+        <div class="concept-name">Red Neuronal<br>Artificial</div>
+        <div class="concept-def"><strong>Conjunto de perceptrones</strong> organizados en capas interconectadas. Cada neurona procesa parte de la información y pasa su salida a la siguiente capa, logrando reconocer patrones complejos.</div>
+      </div>
+
+      <div class="concept-card blue">
+        <div class="concept-num">04</div>
+        <div class="concept-label">Definición</div>
+        <div class="concept-name">Multicapa<br>(MLP)</div>
+        <div class="concept-def">Perceptrón con <strong>capas ocultas intermedias</strong> entre la entrada y salida. Supera las limitaciones del perceptrón simple y es la base del <strong>Deep Learning</strong> moderno.</div>
+      </div>
+
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- ══ BOTTOM ══ -->
+  <div class="bottom-band">
+    <div class="dot-row">
+      <div class="dot" style="background:#c8410a;"></div>
+      <div class="dot" style="background:#d4a017;"></div>
+      <div class="dot" style="background:#1a6b3c;"></div>
+      <div class="dot" style="background:#1e4fa0;"></div>
+    </div>
+    <div class="bottom-title">El Perceptrón · Inteligencia Artificial · Fundamentos</div>
+    <div class="bottom-year">FRANK ROSENBLATT · 1957</div>
+  </div>
+
+</div>
+</body>
+</html>
